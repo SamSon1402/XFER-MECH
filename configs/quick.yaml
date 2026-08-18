@@ -1,0 +1,34 @@
+seed: 19
+
+data:
+  path: data/quick_xfer.npz
+  train_transitions: 3200
+  val_transitions: 700
+  test_transitions: 900
+  heldout_train_transitions: 700
+  heldout_test_transitions: 900
+  num_objects: 2
+  rollout_episodes: 40
+  rollout_length: 24
+
+model:
+  latent_dim: 16
+  hidden_dim: 128
+  adapter_hidden_dim: 48
+
+training:
+  epochs: 14
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  lambda_align: 0.8
+  lambda_latent_norm: 0.002
+  patience: 6
+
+transfer:
+  shot_counts: [16, 64, 256]
+  adapter_epochs: 120
+  adapter_learning_rate: 0.006
+  scratch_epochs: 120
+  rollout_horizons: [1, 5, 10, 20]
+  max_rollout_starts: 300

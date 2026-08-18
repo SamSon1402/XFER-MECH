@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xfer-mech-wm"
+version = "0.1.0"
+description = "Transferable mechanism representations across robot embodiments."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.26",
+  "PyYAML>=6.0",
+  "matplotlib>=3.8",
+  "pandas>=2.1",
+  "tqdm>=4.66",
+  "tabulate>=0.9"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+notebook = ["jupyter>=1.0", "ipykernel>=6.29"]
+
+[tool.setuptools.packages.find]
+include = ["xfermech*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
